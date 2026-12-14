@@ -1,0 +1,179 @@
+# Practical Task 1: Nmap Version Check
+
+## Objective
+To verify that Nmap is correctly installed.
+
+## Command
+```bash
+nmap --version
+```
+
+## Explanation
+This command displays the installed Nmap version and other build information.
+
+## Expected Result
+The terminal displays the installed version of Nmap.
+
+## Screenshot
+Insert: `02-nmap-version.png`
+
+---
+
+# Practical Task 2: Host Discovery
+
+## Objective
+To check whether a target host is active.
+
+## Command
+```bash
+nmap -sn 127.0.0.1
+```
+
+## Explanation
+The `-sn` option performs host discovery without conducting a port scan.
+
+The address `127.0.0.1` represents the local computer.
+
+## Result Analysis
+If Nmap reports that the host is up, the local system responded to the discovery process.
+
+## Screenshot
+Insert: `04-host-discovery.png`
+
+---
+
+# Practical Task 3: Port Scanning
+
+## Objective
+To identify accessible ports on the local computer.
+
+## Command
+```bash
+nmap 127.0.0.1
+```
+
+## Explanation
+This command performs a default Nmap scan of the target.
+
+## Result Analysis
+Nmap displays:
+- Port number
+- Protocol
+- Port state
+- Associated service
+
+An open port indicates that an application is accepting connections on that port.
+
+## Screenshot
+Insert: `05-port-scanning.png`
+
+---
+
+# Practical Task 4: Service Version Detection
+
+## Objective
+To identify services and their version information.
+
+## Command
+```bash
+nmap -sV 127.0.0.1
+```
+
+## Explanation
+The `-sV` option enables service version detection.
+
+## Result Analysis
+Nmap attempts to identify the applications and versions running on discovered open ports.
+
+## Screenshot
+Insert: `06-service-detection.png`
+
+---
+
+# Practical Task 5: Operating System Detection
+
+## Objective
+To identify the possible operating system of a target.
+
+## Command
+```bash
+sudo nmap -O 127.0.0.1
+```
+
+## Explanation
+The `-O` option enables operating system detection.
+
+## Result Analysis
+Nmap analyzes network responses and attempts to identify the operating system. Results may be inconclusive, especially when scanning localhost.
+
+## Screenshot
+Insert: `07-os-detection.png`
+
+---
+
+# Practical Task 6: Fast Scan
+
+## Objective
+To perform a faster port scan.
+
+## Command
+```bash
+nmap -F 127.0.0.1
+```
+
+## Explanation
+The `-F` option performs a fast scan of commonly used ports instead of the default larger port selection.
+
+## Result Analysis
+The output shows the states of the ports included in the fast scan.
+
+## Screenshot
+Insert: `08-quick-scan.png`
+
+---
+
+# Practical Task 7: Default Script Scanning
+
+## Objective
+To gather additional information using Nmap's default scripts.
+
+## Command
+```bash
+nmap -sC 127.0.0.1
+```
+
+## Explanation
+The `-sC` option runs the default set of Nmap scripts against discovered services.
+
+## Result Analysis
+The scripts may provide additional information about available services. The output depends on the services and ports discovered.
+
+## Screenshot
+Insert: `09-default-script-scan.png`
+
+---
+
+# Practical Task 8: Saving Scan Results
+
+## Objective
+To save scan results in a text file.
+
+## Command
+```bash
+nmap -oN scan-results.txt 127.0.0.1
+```
+
+Display the file:
+
+```bash
+cat scan-results.txt
+```
+
+## Explanation
+The `-oN` option saves the scan results in normal text format.
+
+## Result Analysis
+The scan output is stored in a text file that can be reviewed later.
+
+## Screenshot
+Insert: `10-saved-results.png`
